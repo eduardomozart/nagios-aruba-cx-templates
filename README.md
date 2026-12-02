@@ -1,0 +1,1 @@
+# nagios-aruba-cx-templates
