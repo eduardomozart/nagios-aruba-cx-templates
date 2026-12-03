@@ -315,7 +315,7 @@ By default, `hosts/SWLOCAL01-1.cfg` and `hosts/SWLOCAL01-2.cfg` use `aruba-cx-sn
 
 3. *(Optional)* If a specific switch needs different credentials from the shared template, override `_SNMP_ARGS` directly inside that switch's `tpl-<SWITCH>-<MEMBER>` block.
 
-### Testing with `snmpwalk` (SNMPv2c vs. SNMPv3)
+### Testing with `snmpwalk`
 
 Note that Net-SNMP `snmpwalk` uses lowercase flags (`-l`, `-u`), whereas Nagios `check_snmp` uses uppercase flags (`-L`, `-U`):
 
@@ -382,7 +382,7 @@ Why `_IFINDEX` and `_POE_IFINDEX` are separate variables:
 | `_IFINDEX` | `IF-MIB` (`ifTable` / `ifXTable`) | **Globally unique across the entire stack** | `3` on member 1 (`1/1/3`), `76` on member 2 (`2/1/12`) |
 | `_POE_IFINDEX` | `POWER-ETHERNET-MIB` (`pethPsePortTable`) | **Per-member port index** (`<port>` after `<group>.`) | `3` on member 1 (`1.3`), `12` on member 2 (`2.12`) |
 
-Because `commands/aruba-cx-commands.cfg` automatically prepends `$_HOSTVSF_MEMBER$` to PoE OIDs (`1.3.6.1.2.1.105.1.1.1.x.$_HOSTVSF_MEMBER$.$_HOSTPOE_IFINDEX$`), you only set the `<port>` portion in `_POE_IFINDEX` (`_POE_IFINDEX 3` for `1/1/3` → `1.3`, and `_POE_IFINDEX 12` for `2/1/12` → `2.12`).
+Because `commands/aruba-cx-commands.cfg` automatically prepends `$_HOSTVSF_MEMBER$` to PoE OIDs (`1.3.6.1.2.1.105.1.1.1.x.$_HOSTVSF_MEMBER$.$_HOSTPOE_IFINDEX$`), you only set the `<port>` portion in `_POE_IFINDEX` (`_POE_IFINDEX 3` for `1/1/3`, and `_POE_IFINDEX 12` for `2/1/12`).
 
 ---
 
